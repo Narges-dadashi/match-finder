@@ -4,7 +4,7 @@ public class LogUserActivity(ILogger<LogUserActivity> _logger) : IAsyncActionFil
 {
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
-        ActionExecutedContext? resultNext = await next(); 
+        ActionExecutedContext? resultNext = await next();
 
         if (resultNext is null) return;
 

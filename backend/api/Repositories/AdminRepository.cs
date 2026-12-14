@@ -42,6 +42,6 @@ public class AdminRepository : IAdminRepository
 
         if (appUser is null) return null;
 
-        return await _collection.DeleteOneAsync(doc => doc.Id == appUser.Id, cancellationToken); 
+        return await _collection.DeleteOneAsync(doc => doc.Id == appUser.Id, cancellationToken);
     }
 }

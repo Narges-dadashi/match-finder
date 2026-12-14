@@ -51,7 +51,7 @@ public class MemberRepository : IMemberRepository
             memberParams.Search = memberParams.Search.ToUpper();
 
             query = query.Where(
-                u => u.NormalizedUserName!.Contains(memberParams.Search, StringComparison.CurrentCultureIgnoreCase)
+                u => u.NormalizedUserName.Contains(memberParams.Search, StringComparison.CurrentCultureIgnoreCase)
                      || u.City.Contains(memberParams.Search, StringComparison.CurrentCultureIgnoreCase)
                      || u.Country.Contains(memberParams.Search, StringComparison.CurrentCultureIgnoreCase)
             );

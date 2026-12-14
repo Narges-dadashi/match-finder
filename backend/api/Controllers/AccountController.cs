@@ -37,18 +37,13 @@ public class AccountController(IAccountRepository accountRepository) : BaseApiCo
     }
 
     [Authorize]
-    [HttpDelete("delete")]
-    public async Task<ActionResult<DeleteResult>> DeleteById(CancellationToken cancellationToken)
+    [HttpDelete("delete/{userId}")]
+    public async Task<ActionResult<DeleteResult>> DeleteById(string userId, CancellationToken cancellationToken)
     {
-        var userId = User.GetUserId();
-
-        if (userId is null)
-            return Unauthorized("You are not logged. Please log in again.");
-
         DeleteResult? deleteResult = await accountRepository.DeleteByIdAsync(userId, cancellationToken);
 
         if (deleteResult is null)
-            return BadRequest("Opration failed");
+            return BadRequest("Operation failed");
 
         return deleteResult;
     }
@@ -64,8 +59,6 @@ public class AccountController(IAccountRepository accountRepository) : BaseApiCo
         if (isTokenValid)
             token = authHeader.ToString().Split(' ').Last();
 
-        Console.WriteLine(token);
-
         if (string.IsNullOrEmpty(token))
             return Unauthorized("Token is expired or invalid. Login again.");
 
@@ -78,5 +71,15 @@ public class AccountController(IAccountRepository accountRepository) : BaseApiCo
         await accountRepository.ReloadLoggedInUserAsync(userId, token, cancellationToken);
 
         return loggedInDto is null ? Unauthorized("User is logged out or unauthorized. Login again") : loggedInDto;
+    }
+
+    [HttpGet("get-http")]
+    public void GetContext()
+    {
+        bool isTokenValid = HttpContext.Request.Headers.TryGetValue("Authorization", out var authHeader);
+
+        string token = authHeader.ToString().Split(' ').Last();
+
+        Console.WriteLine(token);
     }
 }

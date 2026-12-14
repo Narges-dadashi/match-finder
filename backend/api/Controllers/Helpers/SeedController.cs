@@ -1,4 +1,4 @@
-namespace api.Controllers.Helpers;
+namespace api.Controllers;
 
 public class SeedController : BaseApiController
 {

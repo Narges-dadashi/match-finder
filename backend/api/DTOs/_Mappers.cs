@@ -18,7 +18,7 @@ public static class Mappers
     public static LoggedInDto ConvertAppUserToLoggedInDto(AppUser appUser, string tokenValue)
     {
         return new LoggedInDto
-        {
+        {   
             Token = tokenValue,
             Email = appUser.Email,
             UserName = appUser.UserName,
@@ -31,7 +31,7 @@ public static class Mappers
         return new(
             Email: appUser.Email!,
             UserName: appUser.UserName!,
-            Age: Extensions.DateTimeExtensions.CalculateAge(appUser.DateOfBirth),
+            Age: DateTimeExtensions.CalculateAge(appUser.DateOfBirth),
             LastActive: appUser.LastActive,
             Introduction: appUser.Introduction,
             LookingFor: appUser.LookingFor,

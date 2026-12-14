@@ -39,3 +39,4 @@ global using Microsoft.AspNetCore.Identity;
 global using api.Middleware;
 global using api.DTOs.Helpers;
 global using api.Enums;
+global using System.Runtime.InteropServices;

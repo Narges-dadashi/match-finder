@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 namespace api.DTOs.Helpers;
 
 public record OperationResult<T>(

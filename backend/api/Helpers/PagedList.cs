@@ -23,7 +23,7 @@ public class PagedList<T> : List<T>
     {
         int count = await query.CountAsync<T>(cancellationToken);
 
-        IEnumerable<T> items = await query!
+        IEnumerable<T> items = await query
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);

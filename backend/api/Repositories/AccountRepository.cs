@@ -1,5 +1,6 @@
 namespace api.Repositories;
 
+[AllowAnonymous]
 public class AccountRepository : IAccountRepository
 {
     #region Mongodb
@@ -118,13 +119,15 @@ public class AccountRepository : IAccountRepository
         );
     }
 
+    [Authorize]
     public async Task<DeleteResult?> DeleteByIdAsync(string userId, CancellationToken cancellationToken)
     {
-        AppUser appUser = await _collection.Find<AppUser>(doc
-            => doc.Id.ToString() == userId).FirstOrDefaultAsync(cancellationToken);
+        AppUser appUser = await _collection.Find<AppUser>(doc => doc.Id.ToString() == userId).FirstOrDefaultAsync(cancellationToken);
 
         if (appUser is null)
+        {
             return null;
+        }
 
         return await _collection.DeleteOneAsync<AppUser>(doc => doc.Id.ToString() == userId, cancellationToken);
     }
@@ -143,8 +146,8 @@ public class AccountRepository : IAccountRepository
     {
         if (userId is null) return null;
 
-        UpdateDefinition<AppUser> updateUserLastActive = Builders<AppUser>.Update
-            .Set(appUser => appUser.LastActive, DateTime.UtcNow);
+        UpdateDefinition<AppUser> updateUserLastActive = Builders<AppUser>.Update.
+            Set(appUser => appUser.LastActive, DateTime.UtcNow);
 
         return await _collection.UpdateOneAsync(doc => doc.Id.ToString() == userId, updateUserLastActive, null, cancellationToken);
     }

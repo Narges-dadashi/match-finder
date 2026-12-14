@@ -4,8 +4,7 @@ public class MemberParams : PaginationParams
 {
     public string? UserId { get; set; }
 
-    [MaxLength(30)]
-    public string? OrderBy { get; set; } = "lastActive";
+    [MaxLength(30)] public string? OrderBy { get; set; } = "lastActive";
 
     [MaxLength(100)]
     public string? Search { get; set; } = string.Empty;
