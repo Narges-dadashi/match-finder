@@ -2,7 +2,6 @@ import { Component, inject } from '@angular/core';
 import { AccountService } from '../../../services/account.service';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Login } from '../../../models/login.model';
-import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -19,7 +18,7 @@ import { LoggedIn } from '../../../models/logged-in.model';
     MatButtonModule, MatFormFieldModule, MatInputModule,
   ],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrl: './login.component.scss'
 })
 export class LoginComponent {
   accountService = inject(AccountService);
@@ -27,8 +26,8 @@ export class LoginComponent {
   loggedInRes: LoggedIn | undefined | null;
 
   loginFg = this.fB.group({
-    emailCtrl: ['', [Validators.required, Validators.email]],
-    passwordCtrl: ['']
+    emailCtrl: ['', [Validators.required, Validators.maxLength(50), Validators.pattern(/^([\w\.\-]+)@([\w\-]+)((\.(\w){2,5})+)$/)]],
+    passwordCtrl: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(20)]]
   })
 
   get EmailCtrl(): FormControl {

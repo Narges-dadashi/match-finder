@@ -5,7 +5,6 @@ import { RouterOutlet, RouterModule } from '@angular/router';
 import { AccountService } from './services/account.service';
 import { NavbarComponent } from "./components/navbar/navbar.component";
 import { FooterComponent } from "./components/footer/footer.component";
-import { isPlatformBrowser } from '@angular/common';
 import { NgxSpinnerModule } from 'ngx-spinner';
 
 @Component({
@@ -19,22 +18,19 @@ import { NgxSpinnerModule } from 'ngx-spinner';
     FooterComponent, NgxSpinnerModule
   ],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
   accountService = inject(AccountService);
-  platformId = inject(PLATFORM_ID);
 
   ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      let loggedInUserStr: string | null = localStorage.getItem('loggedInUser');
-      console.log(loggedInUserStr);
+    let loggedInUserStr: string | null = localStorage.getItem('loggedInUser');
+    console.log(loggedInUserStr);
 
-      if (loggedInUserStr != null) {
-        this.accountService.authorizeLoggedInUser();
+    if (loggedInUserStr != null) {
+      this.accountService.authorizeLoggedInUser();
 
-        this.accountService.setCurrentUser(JSON.parse(loggedInUserStr))
-      }
+      this.accountService.setCurrentUser(JSON.parse(loggedInUserStr))
     }
   }
 }

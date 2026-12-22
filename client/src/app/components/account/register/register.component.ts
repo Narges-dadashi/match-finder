@@ -6,9 +6,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Subscription } from 'rxjs';
-import { Register } from '../../../models/register.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatRadioModule } from '@angular/material/radio';
+import { RegisterUser } from '../../../models/register.model';
 
 @Component({
   selector: 'app-register',
@@ -19,7 +19,7 @@ import { MatRadioModule } from '@angular/material/radio';
     MatRadioModule
   ],
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.scss']
+  styleUrl: './register.component.scss'
 })
 export class RegisterComponent implements OnInit, OnDestroy {
   accountService = inject(AccountService);
@@ -43,13 +43,17 @@ export class RegisterComponent implements OnInit, OnDestroy {
   }
 
   registerFg = this.fB.group({
-    emailCtrl: ['', [Validators.required, Validators.maxLength(50), Validators.pattern(/^([\w\.\-]+)@([\w\-]+)((\.(\w){2,5})+)$/)]], 
+    genderCtrl: ['female', [Validators.required]],
+    emailCtrl: ['', [Validators.required, Validators.maxLength(50), Validators.pattern(/^([\w\.\-]+)@([\w\-]+)((\.(\w){2,5})+)$/)]],
     userNameCtrl: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]],
-    dateOfBirthCtrl: ['', [Validators.required]],
     passwordCtrl: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(20)]],
     confirmPasswordCtrl: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(20)]],
-    genderCtrl: ['female', [Validators.required]]
+    dateOfBirthCtrl: ['', [Validators.required]],
   });
+
+  get GenderCtrl(): FormControl {
+    return this.registerFg.get('genderCtrl') as FormControl;
+  }
 
   get EmailCtrl(): FormControl {
     return this.registerFg.get('emailCtrl') as FormControl;
@@ -57,10 +61,6 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
   get UserNameCtrl(): FormControl {
     return this.registerFg.get('userNameCtrl') as FormControl;
-  }
-
-  get DateOfBirthCtrl(): FormControl {
-    return this.registerFg.get('dateOfBirthCtrl') as FormControl;
   }
 
   get PasswordCtrl(): FormControl {
@@ -71,20 +71,20 @@ export class RegisterComponent implements OnInit, OnDestroy {
     return this.registerFg.get('confirmPasswordCtrl') as FormControl;
   }
 
-  get GenderCtrl(): FormControl {
-    return this.registerFg.get('genderCtrl') as FormControl;
+  get DateOfBirthCtrl(): FormControl {
+    return this.registerFg.get('dateOfBirthCtrl') as FormControl;
   }
 
   register(): void {
     const dob: string | undefined = this.getDateOnly(this.DateOfBirthCtrl.value);
 
     if (this.PasswordCtrl.value === this.ConfirmPasswordCtrl.value) {
-      let user: Register = {
+      let user: RegisterUser = {
         email: this.EmailCtrl.value,
         userName: this.UserNameCtrl.value,
-        dateOfBirth: dob,
         password: this.PasswordCtrl.value,
         confirmPassword: this.ConfirmPasswordCtrl.value,
+        dateOfBirth: dob,
         gender: this.GenderCtrl.value
       }
 
@@ -107,5 +107,31 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
     let theDob: Date = new Date(dob);
     return new Date(theDob.setMinutes(theDob.getMinutes() - theDob.getTimezoneOffset())).toISOString().slice(0, 10);
+  }
+
+  sliceString(): void {
+    let fullName: string = "Parsa Jafary"
+
+    let name: string = fullName.slice(0, 5);
+
+    console.log(name);
+  }
+
+  getYear(): void {
+    let dobString = this.DateOfBirthCtrl.value;
+
+    let dateObj = new Date(dobString);
+
+    let dateObjUtc = dateObj.setMinutes(dateObj.getMinutes() - dateObj.getTimezoneOffset());
+
+    let isoString = dateObj.toISOString();
+
+    let dateOnly = isoString.slice(0, 10);
+
+    console.log('1', dobString);
+    console.log('2', dateObj);
+    console.log('3', dateObjUtc);
+    console.log('4', isoString);
+    console.log('5', dateOnly);
   }
 }

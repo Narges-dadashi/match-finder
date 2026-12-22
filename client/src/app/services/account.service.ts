@@ -6,7 +6,7 @@ import { Login } from '../models/login.model';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment.development';
-import { Register } from '../models/register.model';
+import { RegisterUser } from '../models/register.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,13 +18,13 @@ export class AccountService {
   router = inject(Router);
   loggedInUserSig = signal<LoggedIn | null>(null);
 
-  register(userInput: Register): Observable<LoggedIn | null> {
+  register(userInput: RegisterUser): Observable<LoggedIn | null> {
     return this.http.post<LoggedIn>(this._baseApiUrl + 'account/register', userInput).pipe(
       map(res => {
         if (res) {
           this.setCurrentUser(res);
 
-          this.router.navigateByUrl('members');
+          this.router.navigateByUrl('/members');
 
           return res;
         }
@@ -40,7 +40,7 @@ export class AccountService {
         if (res) {
           this.setCurrentUser(res);
 
-          this.router.navigateByUrl('members');
+          this.router.navigateByUrl('/members');
 
           return res;
         }
@@ -50,8 +50,6 @@ export class AccountService {
   }
 
   authorizeLoggedInUser(): void {
-    console.log('ok');
-
     this.http.get<LoggedIn>(this._baseApiUrl + 'account').subscribe({
       next: (res) => {
         if (res)

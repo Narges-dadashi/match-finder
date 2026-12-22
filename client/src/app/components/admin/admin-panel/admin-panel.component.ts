@@ -11,6 +11,7 @@ import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-admin-panel',
+  standalone: true,
   imports: [
     CommonModule,
     MatFormFieldModule,

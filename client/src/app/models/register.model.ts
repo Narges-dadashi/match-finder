@@ -1,8 +1,8 @@
-export interface Register {
+export interface RegisterUser {
     email: string;
     userName: string;
-    dateOfBirth: string | undefined;
     password: string;
     confirmPassword: string;
+    dateOfBirth: string | undefined;
     gender: string;
 }

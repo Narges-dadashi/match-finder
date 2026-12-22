@@ -21,7 +21,7 @@ import { take } from 'rxjs';
   standalone: true,
   imports: [
     CommonModule,
-    MatFormFieldModule, MatInputModule, MatCardModule, FileUploadModule, MatIconModule, MatButtonModule
+    MatFormFieldModule, MatInputModule, MatCardModule, MatIconModule, FileUploadModule, MatButtonModule
   ],
   templateUrl: './photo-editor.component.html',
   styleUrl: './photo-editor.component.scss'
@@ -35,6 +35,7 @@ export class PhotoEditorComponent implements OnInit {
   private _accountService = inject(AccountService);
   private _snackBar = inject(MatSnackBar);
   private _userService = inject(UserService);
+  numbers: number[] = [1, 2, 3, 4, 5, 6];
 
   ngOnInit(): void {
     this.loggedInUser = this._accountService.loggedInUserSig();
@@ -111,6 +112,12 @@ export class PhotoEditorComponent implements OnInit {
           }
         }
       });
+  }
+
+  spliceList(): void {
+    this.numbers.splice(0, 2);
+
+    console.log(this.numbers);
   }
 
   deletePhotoComp(url_165: string, index: number): void {

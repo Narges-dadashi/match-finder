@@ -12,14 +12,13 @@ export const authLoggedInGuard: CanActivateFn = (route, state) => {
     const loggedInUserStr: string | null = localStorage.getItem('loggedInUser');
 
     if (loggedInUserStr) {
-
       snackbar.open('You are already logged in.', 'Close', {
         verticalPosition: 'top',
         horizontalPosition: 'center',
-        duration: 5000
+        duration: 7000
       });
 
-      router.navigateByUrl('members')
+      router.navigateByUrl('members/member-list')
 
       return false;
     }
